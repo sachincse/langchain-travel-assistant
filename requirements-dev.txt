@@ -1,0 +1,8 @@
+langchain==1.7.1
+langchain-groq==1.2.1
+nbformat
+pytest
+
+# only for tools/build_pdf.py
+markdown
+playwright
