@@ -7,6 +7,7 @@ You will build a small assistant that checks the weather, suggests places to see
 | File | What it is |
 |---|---|
 | [travel_assistant.ipynb](travel_assistant.ipynb) | The notebook. Runs from top to bottom. **[Open it in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant.ipynb)** |
+| [travel_assistant_live.ipynb](travel_assistant_live.ipynb) | The type-along version. Seven key cells are commented out for you to type; the rest just run. **[Open it in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant_live.ipynb)** |
 | [Travel_Assistant_Lesson.pdf](Travel_Assistant_Lesson.pdf) | This page as a PDF |
 
 **You should already know:** basic Python (functions, lists, dictionaries). If you have seen a simple LangChain prompt before, even better.
@@ -309,6 +310,8 @@ BOT: No, there are no direct flights from Delhi to Goa.
 
 It can also get a number wrong. In one of our test runs on Gemini, the assistant said flight AI-101 costs ₹4,900. The tool had returned ₹4,200. When we repeated the question, it was right every time, which makes this kind of mistake easy to miss.
 
+The inputs it sends to a tool can go wrong too. In a few of our test runs, the Qwen model on Groq asked `search_flights` for "德里" and "斋浦尔", which are Delhi and Jaipur in Chinese. The tool found nothing, so the assistant wrongly said there were no flights. We made two changes. The instructions now ask for city names in English, and when `search_flights` finds nothing it also returns the cities it knows, so the model can correct itself and try again.
+
 Good instructions lower the risk but do not remove it. Real products also test many questions and check important details, such as prices, in code.
 
 ---
@@ -385,7 +388,7 @@ def search_flights(origin: str | None = None, destination: str | None = None,
         and (max_price_inr is None or flight["price_inr"] <= max_price_inr)
     ]
     if not matches:
-        return {"error": "No direct flights found"}
+        return {"error": "No direct flights found", "cities_we_cover": list(FAKE_WEATHER_DB)}
     return {"flights": matches}
 ```
 

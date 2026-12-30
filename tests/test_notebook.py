@@ -72,6 +72,16 @@ def test_no_direct_flight_is_reported(nb):
     assert "error" in nb["search_flights"].invoke({"origin": "Delhi", "destination": "Goa"})
 
 
+def test_a_city_name_the_tool_cannot_read_gets_a_second_try(nb):
+    """The model once sent the names in Chinese. The tool's reply must show it which names work."""
+    nb["chain"] = ScriptedChain(wants("search_flights", origin="德里", destination="斋浦尔"),
+                                wants("search_flights", origin="Delhi", destination="Jaipur"), AIMessage("Two flights."))
+    assert nb["ask"]("Can I fly there from Delhi?", history := []) == "Two flights."
+    assert "Delhi" in history[2].content and "Jaipur" in history[2].content
+    assert "AI-101" in history[4].content
+    assert "city names in English" in nb["prompt"].invoke({"history": []}).messages[0].content
+
+
 def test_prompt_puts_instructions_first_then_history(nb):
     messages = nb["prompt"].invoke({"history": [("human", "hello")]}).to_messages()
     assert [m.type for m in messages] == ["system", "human"]
