@@ -31,13 +31,14 @@ def wants(tool_name, **args):
 @pytest.fixture
 def nb(monkeypatch):
     """Run the notebook's own cells (all but the ones that call a real model)."""
-    monkeypatch.setenv("GROQ_API_KEY", os.environ.get("GROQ_API_KEY", "not-a-real-key"))
+    monkeypatch.setenv("GROQ_API_KEY", "not-a-real-key")
     cells = {}
     for cell in nbformat.read(NOTEBOOK, as_version=4).cells:
         for tag in cell.metadata.get("tags", []):
             cells.setdefault(tag, cell.source)
     ns = {}
     exec(cells["data"], ns)
+    ns["os"] = os  # imported by the setup cell, which also installs packages
     exec(cells["model"].split("print(")[0], ns)
     exec(cells["tools"], ns)
     exec(cells["bind"].split("reply =")[0], ns)
@@ -104,6 +105,20 @@ def test_loop_stops_and_keeps_history_clean(nb):
     history = []
     assert nb["ask"]("?", history, max_rounds=3).startswith("Sorry")
     assert history == []
+
+
+def cell_with(text):
+    return next(c.source for c in nbformat.read(NOTEBOOK, as_version=4).cells if c.cell_type == "code" and text in c.source)
+
+
+@pytest.mark.parametrize("key, model", [("gsk_example", "ChatGroq"), ("AQ.example", "ChatGoogleGenerativeAI")])
+def test_one_key_of_either_kind_is_enough(monkeypatch, key, model):
+    for name in ("GROQ_API_KEY", "GEMINI_API_KEY"):
+        monkeypatch.setenv(name, "")
+    monkeypatch.setattr("getpass.getpass", lambda prompt: key)
+    ns = {}
+    exec(cell_with("getpass(") + "\n" + cell_with("service =").split("print(")[0], ns)
+    assert type(ns["llm"]).__name__ == model
 
 
 def test_reply_length_is_capped_for_the_free_plan(nb):

@@ -6,9 +6,8 @@ You will build a small assistant that checks the weather, suggests places to see
 
 | File | What it is |
 |---|---|
-| [travel_assistant.ipynb](travel_assistant.ipynb) | The notebook. Made for Google Colab, runs from top to bottom |
+| [travel_assistant.ipynb](travel_assistant.ipynb) | The notebook. Runs from top to bottom. **[Open it in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant.ipynb)** |
 | [Travel_Assistant_Lesson.pdf](Travel_Assistant_Lesson.pdf) | This page as a PDF |
-| [TEACHING_GUIDE.md](TEACHING_GUIDE.md) | For the instructor: an interactive 35-minute plan, sketches, a role play and likely questions |
 
 **You should already know:** basic Python (functions, lists, dictionaries). If you have seen a simple LangChain prompt before, even better.
 
@@ -308,16 +307,32 @@ BOT: No, there are no direct flights from Delhi to Goa.
 
 "Do not guess" is an instruction, not a guarantee. While testing this lesson, one model described flight UK-822 as "Air India Express". Our data has no airline names, so it made that up. We added "do not add details the tool did not return, such as airline names" to the instructions.
 
-That lowers the risk but does not remove it. Real products also test many questions and check important details in code.
+It can also get a number wrong. In one of our test runs on Gemini, the assistant said flight AI-101 costs ₹4,900. The tool had returned ₹4,200. When we repeated the question, it was right every time, which makes this kind of mistake easy to miss.
+
+Good instructions lower the risk but do not remove it. Real products also test many questions and check important details, such as prices, in code.
 
 ---
 
 ## 8. Run it yourself
 
-1. Get a free key from [console.groq.com/keys](https://console.groq.com/keys).
-2. Open [Google Colab](https://colab.research.google.com), choose **File > Upload notebook**, and pick `travel_assistant.ipynb`. If you have access to this repository on GitHub, you can also [open it directly](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant.ipynb).
-3. Click the **key icon** on the left, add a secret named `GROQ_API_KEY`, and turn on notebook access.
-4. Run the cells one at a time, from the top.
+**First, get one free key.** Either service works, and neither needs a payment card. Use your own key, because the free limits are shared by everyone who uses the same one.
+
+| | Google Gemini | Groq |
+|---|---|---|
+| Where | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | [console.groq.com/keys](https://console.groq.com/keys) |
+| Sign in with | Your personal Google account. A college or office account may be blocked | An email, Google or GitHub account |
+| Then | If you are new, Google creates a project and a key for you. If you see no key, click **Create API key** | Click **Create API Key** and copy it |
+| Check | **Billing Tier** says **Free tier**. Do not click "Set up billing" | Nothing else to set |
+| Good to know | You must be 18 or older. Google may ask you to scan a QR code with your phone | 100 requests a day per model when tested in December 2026, enough for about four full runs |
+| Secret name in Colab | `GEMINI_API_KEY` | `GROQ_API_KEY` |
+
+**Then run the notebook:**
+
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant.ipynb) and choose **File > Save a copy in Drive**, so that your changes are kept.
+2. Click the **key icon** on the left, add a secret with the name from the table, paste your key as its value, and turn on notebook access.
+3. Run the cells one at a time, from the top.
+
+Never paste a key into a cell, a chat or a screenshot. If a key gets out, delete it and make a new one.
 
 **If something goes wrong**
 
@@ -327,6 +342,8 @@ That lowers the risk but does not remove it. Real products also test many questi
 | A cell pauses, sometimes for 20 seconds or more | The free plan limits how much you can send per minute. The notebook waits and tries again |
 | `Request too large ... output tokens per minute` | Groq reserves room for the longest reply the model might give, and the free plan allows about 1,000 output tokens a minute. In Step 3, keep `max_tokens=300` when creating `llm`, then run Step 3 and the later cells again |
 | An error that mentions `requests per day` | You have used the day's free requests for this model (100 when this was tested in December 2026). In Step 3, switch to `openai/gpt-oss-120b`, which has its own limit, then run the later cells again |
+| `Your prepayment credits are depleted` | This Gemini key belongs to a project on the paid plan. Create a key in a project marked **Free tier** |
+| A new Gemini key does not work | Wait one minute and try again. New keys can take a moment to start |
 | `NameError: name 'chain' is not defined` | An earlier cell was skipped. Use **Runtime > Run before** |
 | The assistant mixes up old questions | Run `history = []` to start a new conversation |
 
