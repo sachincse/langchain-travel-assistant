@@ -188,6 +188,7 @@ Give exercise 1 or 2 from the README as homework. Answer the questions in the co
 ## Before the class
 
 - [ ] **Protect your daily limit.** Groq's free plan allowed 100 requests a day per model when this was tested (December 2026), and one full notebook run uses about 25. **Rehearse** with `openai/gpt-oss-120b` and **teach** with `qwen/qwen3.8-27b`. Each has its own limit.
+- [ ] **Typing Step 3 by hand?** Include `max_tokens=300`. Without it, Groq's free plan can stop the class with a `Request too large` error.
 - [ ] Run the finished notebook once in Colab, the day before.
 - [ ] Add `GROQ_API_KEY` to Colab secrets, and check that no key is visible on screen.
 - [ ] Zoom the browser to about 125% and turn off notifications.

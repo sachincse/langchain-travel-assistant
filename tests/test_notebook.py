@@ -104,3 +104,8 @@ def test_loop_stops_and_keeps_history_clean(nb):
     history = []
     assert nb["ask"]("?", history, max_rounds=3).startswith("Sorry")
     assert history == []
+
+
+def test_reply_length_is_capped_for_the_free_plan(nb):
+    """Without a cap, Groq can refuse a request as "too large" (about 1,000 output tokens a minute)."""
+    assert nb["llm"].max_tokens and nb["llm"].max_tokens <= 500

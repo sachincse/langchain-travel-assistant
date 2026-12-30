@@ -325,6 +325,7 @@ That lowers the risk but does not remove it. Real products also test many questi
 |---|---|
 | A box asking for your key | The Colab secret is missing or notebook access is off. Paste the key, or fix the secret and run the cell again |
 | A cell pauses, sometimes for 20 seconds or more | The free plan limits how much you can send per minute. The notebook waits and tries again |
+| `Request too large ... output tokens per minute` | Groq reserves room for the longest reply the model might give, and the free plan allows about 1,000 output tokens a minute. In Step 3, keep `max_tokens=300` when creating `llm`, then run Step 3 and the later cells again |
 | An error that mentions `requests per day` | You have used the day's free requests for this model (100 when this was tested in December 2026). In Step 3, switch to `openai/gpt-oss-120b`, which has its own limit, then run the later cells again |
 | `NameError: name 'chain' is not defined` | An earlier cell was skipped. Use **Runtime > Run before** |
 | The assistant mixes up old questions | Run `history = []` to start a new conversation |
