@@ -9,6 +9,8 @@ You will build a small assistant that checks the weather, suggests places to see
 | [travel_assistant.ipynb](travel_assistant.ipynb) | The notebook. Runs from top to bottom. **[Open it in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant.ipynb)** |
 | [travel_assistant_live.ipynb](travel_assistant_live.ipynb) | The type-along version. Seven key cells are commented out for you to type; the rest just run. **[Open it in Google Colab](https://colab.research.google.com/github/sachincse/langchain-travel-assistant/blob/main/travel_assistant_live.ipynb)** |
 | [Travel_Assistant_Lesson.pdf](Travel_Assistant_Lesson.pdf) | This page as a PDF |
+| [Theory slides](presenter/Travel_Assistant_Theory_Slides.pptx) | For teachers. 16 PowerPoint slides with click-to-reveal answers. Download the file and start the slide show |
+| [Presenter notes](presenter/Presenter_Notes.html) | For teachers. A second-screen page with a timer, what to say and ask, and fixes for common problems. Download the file and open it in a browser, because GitHub shows only its code |
 
 **You should already know:** basic Python (functions, lists, dictionaries). If you have seen a simple LangChain prompt before, even better.
 
